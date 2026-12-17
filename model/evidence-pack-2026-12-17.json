@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-17",
+  "n_train": 14993,
+  "base_rate_slow": 0.4973,
+  "rescuer_grouped_cv": {
+    "protocol": "5-fold GroupKFold by RescuerID (greedy balanced, seed 42); no rescuer in both train and validation; same ensemble/features/TE as chosen v2 model",
+    "folds": [
+      {
+        "fold": 1,
+        "n_val": 2999,
+        "n_rescuers_val": 1117,
+        "val_slow_rate": 0.4792
+      },
+      {
+        "fold": 2,
+        "n_val": 2998,
+        "n_rescuers_val": 1119,
+        "val_slow_rate": 0.513
+      },
+      {
+        "fold": 3,
+        "n_val": 2999,
+        "n_rescuers_val": 1120,
+        "val_slow_rate": 0.4868
+      },
+      {
+        "fold": 4,
+        "n_val": 2999,
+        "n_rescuers_val": 1120,
+        "val_slow_rate": 0.4892
+      },
+      {
+        "fold": 5,
+        "n_val": 2998,
+        "n_rescuers_val": 1119,
+        "val_slow_rate": 0.5183
+      }
+    ],
+    "ensemble": {
+      "auc": 0.6921,
+      "pr_auc": 0.6881,
+      "brier": 0.2217,
+      "logloss": 0.6339,
+      "top10pct_slow_rate": 0.8105,
+      "top10pct_lift_vs_base": 1.63
+    },
+    "logistic_part": {
+      "auc": 0.6867,
+      "pr_auc": 0.6823,
+      "brier": 0.2238,
+      "logloss": 0.6392,
+      "top10pct_slow_rate": 0.8012,
+      "top10pct_lift_vs_base": 1.611
+    },
+    "gbm_part": {
+      "auc": 0.6892,
+      "pr_auc": 0.6838,
+      "brier": 0.2227,
+      "logloss": 0.636,
+      "top10pct_slow_rate": 0.8012,
+      "top10pct_lift_vs_base": 1.611
+    },
+    "random_split_reference": {
+      "source": "results-v2-2026-12-16.json chosen_cv_oof",
+      "auc": 0.6992,
+      "pr_auc": 0.6934,
+      "brier": 0.2197,
+      "logloss": 0.6295,
+      "top10pct_slow_rate": 0.8159,
+      "top10pct_lift_vs_base": 1.641
+    },
+    "delta_ensemble_minus_random": {
+      "auc": -0.0071,
+      "pr_auc": -0.0053,
+      "brier": 0.002,
+      "logloss": 0.0044,
+      "top10pct_slow_rate": -0.0054,
+      "top10pct_lift_vs_base": -0.011
+    },
+    "calibration_deciles": [
+      {
+        "decile": 1,
+        "pred_mean": 0.243,
+        "actual_slow_rate": 0.266,
+        "n": 1500
+      },
+      {
+        "decile": 2,
+        "pred_mean": 0.32,
+        "actual_slow_rate": 0.307,
+        "n": 1499
+      },
+      {
+        "decile": 3,
+        "pred_mean": 0.369,
+        "actual_slow_rate": 0.364,
+        "n": 1499
+      },
+      {
+        "decile": 4,
+        "pred_mean": 0.412,
+        "actual_slow_rate": 0.404,
+        "n": 1499
+      },
+      {
+        "decile": 5,
+        "pred_mean": 0.456,
+        "actual_slow_rate": 0.459,
+        "n": 1500
+      },
+      {
+        "decile": 6,
+        "pred_mean": 0.504,
+        "actual_slow_rate": 0.476,
+        "n": 1499
+      },
+      {
+        "decile": 7,
+        "pred_mean": 0.557,
+        "actual_slow_rate": 0.562,
+        "n": 1499
+      },
+      {
+        "decile": 8,
+        "pred_mean": 0.618,
+        "actual_slow_rate": 0.625,
+        "n": 1499
+      },
+      {
+        "decile": 9,
+        "pred_mean": 0.69,
+        "actual_slow_rate": 0.7,
+        "n": 1499
+      },
+      {
+        "decile": 10,
+        "pred_mean": 0.79,
+        "actual_slow_rate": 0.811,
+        "n": 1500
+      }
+    ]
+  },
+  "care_days_sensitivity": {
+    "assumption": "Illustrative only: official competition data has no donation or care-cost fields. Care-days = budget / assumed RM per day. Not a conversion rate, not ROI.",
+    "care_days_per_month": {
+      "RM30": {
+        "RM2/day": 15.0,
+        "RM3/day": 10.0,
+        "RM5/day": 6.0
+      },
+      "RM60": {
+        "RM2/day": 30.0,
+        "RM3/day": 20.0,
+        "RM5/day": 12.0
+      },
+      "RM150": {
+        "RM2/day": 75.0,
+        "RM3/day": 50.0,
+        "RM5/day": 30.0
+      },
+      "RM300": {
+        "RM2/day": 150.0,
+        "RM3/day": 100.0,
+        "RM5/day": 60.0
+      }
+    },
+    "demo_portfolio_size_rule": "n = clamp(round(budget/12), 3, 10) animals; per-animal cap 40% of budget (demo/index.html CAP_SHARE=0.40)",
+    "cap_effect": {
+      "RM30": {
+        "animals_in_portfolio": 3,
+        "max_per_animal_rm": 12.0,
+        "min_animals_forced_by_cap": 3,
+        "care_days_for_capped_animal_at_rm3": 4.0
+      },
+      "RM60": {
+        "animals_in_portfolio": 5,
+        "max_per_animal_rm": 24.0,
+        "min_animals_forced_by_cap": 3,
+        "care_days_for_capped_animal_at_rm3": 8.0
+      },
+      "RM150": {
+        "animals_in_portfolio": 10,
+        "max_per_animal_rm": 60.0,
+        "min_animals_forced_by_cap": 3,
+        "care_days_for_capped_animal_at_rm3": 20.0
+      },
+      "RM300": {
+        "animals_in_portfolio": 10,
+        "max_per_animal_rm": 120.0,
+        "min_animals_forced_by_cap": 3,
+        "care_days_for_capped_animal_at_rm3": 40.0
+      }
+    },
+    "per_rm100": {
+      "animals_in_portfolio": 8,
+      "care_days_at_rm2": 50.0,
+      "care_days_at_rm3": 33.3,
+      "care_days_at_rm5": 20.0
+    }
+  },
+  "photo_signal_gap": {
+    "have": "PhotoAmt count only (plus VideoAmt); photo_amt is the 2nd-largest standardised logistic coefficient (-0.381) and no_photo +0.206 (results-v2-2026-12-16.json)",
+    "photo_amt_bands_train": [
+      {
+        "photo_amt": "0",
+        "n": 341,
+        "share_of_listings": 0.0227,
+        "slow_rate_speed_ge3": 0.7243,
+        "never_adopted_rate_speed4": 0.6246
+      },
+      {
+        "photo_amt": "1",
+        "n": 3075,
+        "share_of_listings": 0.2051,
+        "slow_rate_speed_ge3": 0.521,
+        "never_adopted_rate_speed4": 0.3285
+      },
+      {
+        "photo_amt": "2",
+        "n": 2518,
+        "share_of_listings": 0.1679,
+        "slow_rate_speed_ge3": 0.4952,
+        "never_adopted_rate_speed4": 0.2983
+      },
+      {
+        "photo_amt": "3-5",
+        "n": 6539,
+        "share_of_listings": 0.4361,
+        "slow_rate_speed_ge3": 0.4709,
+        "never_adopted_rate_speed4": 0.2687
+      },
+      {
+        "photo_amt": "6+",
+        "n": 2520,
+        "share_of_listings": 0.1681,
+        "slow_rate_speed_ge3": 0.5083,
+        "never_adopted_rate_speed4": 0.1849
+      }
+    ],
+    "corr_photo_amt_vs_slow": -0.0183,
+    "missing": "Photo content: no image pixels downloaded, no Pawpularity score per adoption listing",
+    "pawpularity_rows": 9912,
+    "petid_overlap_adoption_train_vs_pawpularity": 0,
+    "petid_overlap_adoption_test_vs_pawpularity": 0,
+    "note": "Zero PetID overlap confirms the two starter datasets cannot be joined row-wise; a photo-content signal would need a separately trained lightweight image scorer applied at listing time. No gain is claimed for it here."
+  },
+  "runtime_seconds": 297.4
+}

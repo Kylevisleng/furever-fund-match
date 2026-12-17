@@ -1,0 +1,475 @@
+{
+  "n_train": 14993,
+  "base_rate_slow": 0.4973,
+  "cv_protocol": "5-fold stratified, seed 42, identical folds to v1",
+  "ablations_cv_oof": {
+    "v1_baseline_reproduced": {
+      "auc": 0.6593,
+      "pr_auc": 0.6432,
+      "brier": 0.2309,
+      "logloss": 0.6541,
+      "top10pct_slow_rate": 0.7378,
+      "top10pct_lift_vs_base": 1.484
+    },
+    "v1_plus_breed_te": {
+      "auc": 0.6815,
+      "pr_auc": 0.6753,
+      "brier": 0.225,
+      "logloss": 0.6414,
+      "top10pct_slow_rate": 0.7839,
+      "top10pct_lift_vs_base": 1.576
+    },
+    "v1_plus_interactions": {
+      "auc": 0.672,
+      "pr_auc": 0.6568,
+      "brier": 0.2276,
+      "logloss": 0.6469,
+      "top10pct_slow_rate": 0.7498,
+      "top10pct_lift_vs_base": 1.508
+    },
+    "v1_plus_lexicon": {
+      "auc": 0.6615,
+      "pr_auc": 0.6468,
+      "brier": 0.2303,
+      "logloss": 0.6528,
+      "top10pct_slow_rate": 0.7512,
+      "top10pct_lift_vs_base": 1.51
+    },
+    "v1_plus_color_te": {
+      "auc": 0.6615,
+      "pr_auc": 0.6465,
+      "brier": 0.2304,
+      "logloss": 0.6529,
+      "top10pct_slow_rate": 0.7458,
+      "top10pct_lift_vs_base": 1.5
+    },
+    "combo_breed_inter": {
+      "auc": 0.6912,
+      "pr_auc": 0.6848,
+      "brier": 0.2222,
+      "logloss": 0.6355,
+      "top10pct_slow_rate": 0.8032,
+      "top10pct_lift_vs_base": 1.615
+    },
+    "combo_breed_inter_lex": {
+      "auc": 0.6918,
+      "pr_auc": 0.6848,
+      "brier": 0.2221,
+      "logloss": 0.635,
+      "top10pct_slow_rate": 0.8039,
+      "top10pct_lift_vs_base": 1.616
+    },
+    "combo_all_logistic_l2_10": {
+      "auc": 0.6926,
+      "pr_auc": 0.6866,
+      "brier": 0.2218,
+      "logloss": 0.6344,
+      "top10pct_slow_rate": 0.8085,
+      "top10pct_lift_vs_base": 1.626
+    },
+    "combo_all_logistic_l2_0.1": {
+      "auc": 0.6924,
+      "pr_auc": 0.6864,
+      "brier": 0.2219,
+      "logloss": 0.6346,
+      "top10pct_slow_rate": 0.8072,
+      "top10pct_lift_vs_base": 1.623
+    },
+    "combo_all_logistic_l2_100.0": {
+      "auc": 0.6924,
+      "pr_auc": 0.6868,
+      "brier": 0.2217,
+      "logloss": 0.6339,
+      "top10pct_slow_rate": 0.8072,
+      "top10pct_lift_vs_base": 1.623
+    },
+    "ablation_rescuer_te_excluded": {
+      "auc": 0.6963,
+      "pr_auc": 0.6799,
+      "brier": 0.2263,
+      "logloss": 0.6623,
+      "top10pct_slow_rate": 0.7645,
+      "top10pct_lift_vs_base": 1.537
+    },
+    "ablation_combo_plus_hashed256_text": {
+      "auc": 0.6873,
+      "pr_auc": 0.6788,
+      "brier": 0.2241,
+      "logloss": 0.6398,
+      "top10pct_slow_rate": 0.7992,
+      "top10pct_lift_vs_base": 1.607
+    },
+    "ablation_combo_plus_vocab200_text": {
+      "auc": 0.6875,
+      "pr_auc": 0.681,
+      "brier": 0.2236,
+      "logloss": 0.6382,
+      "top10pct_slow_rate": 0.8025,
+      "top10pct_lift_vs_base": 1.614
+    },
+    "gbm_stumps_combo": {
+      "auc": 0.6834,
+      "pr_auc": 0.6771,
+      "brier": 0.2255,
+      "logloss": 0.6423,
+      "top10pct_slow_rate": 0.7912,
+      "top10pct_lift_vs_base": 1.591
+    },
+    "gbm_depth2_combo": {
+      "auc": 0.6982,
+      "pr_auc": 0.6903,
+      "brier": 0.2205,
+      "logloss": 0.6314,
+      "top10pct_slow_rate": 0.8025,
+      "top10pct_lift_vs_base": 1.614
+    },
+    "ensemble_logistic_gbm_depth2": {
+      "auc": 0.6992,
+      "pr_auc": 0.6934,
+      "brier": 0.2197,
+      "logloss": 0.6295,
+      "top10pct_slow_rate": 0.8159,
+      "top10pct_lift_vs_base": 1.641
+    }
+  },
+  "chosen_model": "ensemble_logistic_gbm_depth2",
+  "chosen_cv_oof": {
+    "auc": 0.6992,
+    "pr_auc": 0.6934,
+    "brier": 0.2197,
+    "logloss": 0.6295,
+    "top10pct_slow_rate": 0.8159,
+    "top10pct_lift_vs_base": 1.641
+  },
+  "paired_bootstrap_auc_diffs_oof": {
+    "combo_all_logistic_l2_10_minus_v1_baseline_reproduced": {
+      "mean": 0.0334,
+      "ci95": [
+        0.0274,
+        0.0387
+      ],
+      "reps": 500
+    },
+    "ensemble_logistic_gbm_depth2_minus_v1_baseline_reproduced": {
+      "mean": 0.04,
+      "ci95": [
+        0.0338,
+        0.0456
+      ],
+      "reps": 500
+    },
+    "ensemble_logistic_gbm_depth2_minus_combo_all_logistic_l2_10": {
+      "mean": 0.0066,
+      "ci95": [
+        0.0048,
+        0.0083
+      ],
+      "reps": 500
+    }
+  },
+  "v1_cv_oof_reference": {
+    "auc": 0.6594,
+    "pr_auc": 0.6432,
+    "brier": 0.2309,
+    "logloss": 0.6541,
+    "top10pct_slow_rate": 0.7378,
+    "top10pct_lift_vs_base": 1.484
+  },
+  "calibration_deciles_chosen": [
+    {
+      "decile": 1,
+      "pred_mean": 0.243,
+      "actual_slow_rate": 0.245,
+      "n": 1500
+    },
+    {
+      "decile": 2,
+      "pred_mean": 0.323,
+      "actual_slow_rate": 0.301,
+      "n": 1499
+    },
+    {
+      "decile": 3,
+      "pred_mean": 0.371,
+      "actual_slow_rate": 0.359,
+      "n": 1499
+    },
+    {
+      "decile": 4,
+      "pred_mean": 0.413,
+      "actual_slow_rate": 0.412,
+      "n": 1499
+    },
+    {
+      "decile": 5,
+      "pred_mean": 0.457,
+      "actual_slow_rate": 0.439,
+      "n": 1500
+    },
+    {
+      "decile": 6,
+      "pred_mean": 0.505,
+      "actual_slow_rate": 0.509,
+      "n": 1499
+    },
+    {
+      "decile": 7,
+      "pred_mean": 0.558,
+      "actual_slow_rate": 0.555,
+      "n": 1499
+    },
+    {
+      "decile": 8,
+      "pred_mean": 0.62,
+      "actual_slow_rate": 0.618,
+      "n": 1499
+    },
+    {
+      "decile": 9,
+      "pred_mean": 0.692,
+      "actual_slow_rate": 0.718,
+      "n": 1499
+    },
+    {
+      "decile": 10,
+      "pred_mean": 0.792,
+      "actual_slow_rate": 0.816,
+      "n": 1500
+    }
+  ],
+  "tail_chosen_oof": {
+    "oof_share_gt_0.9": 0.0009,
+    "oof_actual_slow_rate_gt_0.9": 0.846,
+    "oof_max_score": 0.923
+  },
+  "generalisation_and_leakage_checks": {
+    "rescuer_unique_train": 5595,
+    "rescuer_singleton_row_share": 0.252,
+    "rescuer_test_unseen_share": 1.0,
+    "breed1_test_unseen_share": 0.0023,
+    "leaky_token_check_excluded_from_text_features": {
+      "adopted": {
+        "n": 1238,
+        "slow_rate": 0.484
+      },
+      "rehomed": {
+        "n": 40,
+        "slow_rate": 0.55
+      },
+      "reserved": {
+        "n": 21,
+        "slow_rate": 0.476
+      },
+      "sold": {
+        "n": 12,
+        "slow_rate": 0.5
+      },
+      "taken": {
+        "n": 328,
+        "slow_rate": 0.534
+      }
+    }
+  },
+  "top_coefficients_standardised": [
+    {
+      "feature": "breed1_te",
+      "coef_standardised_logistic_part": 0.49
+    },
+    {
+      "feature": "photo_amt",
+      "coef_standardised_logistic_part": -0.381
+    },
+    {
+      "feature": "photo_sq",
+      "coef_standardised_logistic_part": 0.274
+    },
+    {
+      "feature": "log_age",
+      "coef_standardised_logistic_part": 0.271
+    },
+    {
+      "feature": "fur_x_dog",
+      "coef_standardised_logistic_part": -0.238
+    },
+    {
+      "feature": "log_fee",
+      "coef_standardised_logistic_part": 0.215
+    },
+    {
+      "feature": "State=41326",
+      "coef_standardised_logistic_part": -0.207
+    },
+    {
+      "feature": "breed2_te",
+      "coef_standardised_logistic_part": 0.206
+    },
+    {
+      "feature": "no_photo",
+      "coef_standardised_logistic_part": 0.206
+    },
+    {
+      "feature": "la_x_dog",
+      "coef_standardised_logistic_part": 0.161
+    },
+    {
+      "feature": "log_quantity",
+      "coef_standardised_logistic_part": 0.161
+    },
+    {
+      "feature": "State=41401",
+      "coef_standardised_logistic_part": -0.153
+    },
+    {
+      "feature": "agebin6_11",
+      "coef_standardised_logistic_part": 0.142
+    },
+    {
+      "feature": "desc_words",
+      "coef_standardised_logistic_part": -0.137
+    },
+    {
+      "feature": "descwords_x_photo",
+      "coef_standardised_logistic_part": 0.133
+    }
+  ],
+  "gbm_feature_importance_gain_share": [
+    {
+      "feature": "log_age",
+      "gain_share": 0.2637
+    },
+    {
+      "feature": "breed1_te",
+      "gain_share": 0.2031
+    },
+    {
+      "feature": "log_breed1_count",
+      "gain_share": 0.1183
+    },
+    {
+      "feature": "Sterilized=2",
+      "gain_share": 0.0893
+    },
+    {
+      "feature": "breed2_te",
+      "gain_share": 0.0462
+    },
+    {
+      "feature": "log_quantity",
+      "gain_share": 0.0364
+    },
+    {
+      "feature": "no_photo",
+      "gain_share": 0.0276
+    },
+    {
+      "feature": "Gender=1",
+      "gain_share": 0.0276
+    },
+    {
+      "feature": "descwords_x_photo",
+      "gain_share": 0.0177
+    },
+    {
+      "feature": "caps_ratio",
+      "gain_share": 0.0161
+    },
+    {
+      "feature": "color1_te",
+      "gain_share": 0.0146
+    },
+    {
+      "feature": "log_fee",
+      "gain_share": 0.0123
+    },
+    {
+      "feature": "State=41327",
+      "gain_share": 0.0113
+    },
+    {
+      "feature": "FurLength=3",
+      "gain_share": 0.0104
+    },
+    {
+      "feature": "MaturitySize=2",
+      "gain_share": 0.01
+    }
+  ],
+  "final_fit_grad_norm": 2.370867815832127e-11,
+  "test_scored": {
+    "n": 3972,
+    "urgency_mean": 0.518,
+    "urgency_p90": 0.759,
+    "share_ge_0.7": 0.183,
+    "share_gt_0.9": 0.0005
+  },
+  "portfolio_example_rm60": [
+    {
+      "name": "Ginger",
+      "quantity": 1,
+      "species": "dog",
+      "breed": "Mixed Breed",
+      "age_months": 6,
+      "state": "Kuala Lumpur",
+      "photo_amt": 0.0,
+      "urgency": 0.911,
+      "amount_rm": 12.31,
+      "care_days_at_rm3_assumption": 4.1
+    },
+    {
+      "name": "Mon Ami",
+      "quantity": 1,
+      "species": "dog",
+      "breed": "Mixed Breed",
+      "age_months": 60,
+      "state": "Pulau Pinang",
+      "photo_amt": 0.0,
+      "urgency": 0.907,
+      "amount_rm": 12.26,
+      "care_days_at_rm3_assumption": 4.1
+    },
+    {
+      "name": "Chivas",
+      "quantity": 1,
+      "species": "dog",
+      "breed": "Mixed Breed",
+      "age_months": 7,
+      "state": "Selangor",
+      "photo_amt": 0.0,
+      "urgency": 0.895,
+      "amount_rm": 12.09,
+      "care_days_at_rm3_assumption": 4.0
+    },
+    {
+      "name": "No name yet",
+      "quantity": 1,
+      "species": "cat",
+      "breed": "Dilute Calico",
+      "age_months": 12,
+      "state": "Pulau Pinang",
+      "photo_amt": 0.0,
+      "urgency": 0.87,
+      "amount_rm": 11.77,
+      "care_days_at_rm3_assumption": 3.9
+    },
+    {
+      "name": "Calla",
+      "quantity": 1,
+      "species": "cat",
+      "breed": "Domestic Short Hair",
+      "age_months": 10,
+      "state": "Pulau Pinang",
+      "photo_amt": 1.0,
+      "urgency": 0.854,
+      "amount_rm": 11.57,
+      "care_days_at_rm3_assumption": 3.9
+    }
+  ],
+  "assumptions": [
+    "Care cost RM3/day is an illustrative assumption; official data has no donation/care-cost fields.",
+    "Pawpularity cannot be joined to adoption rows (different PetIDs); not used as a feature.",
+    "RescuerID excluded from chosen model: test IDs 100% unseen, 25% singleton rescuers, and penalising animals by rescuer history is product-inappropriate.",
+    "Breed/colour target encodings are out-of-fold for CV; full-train encoding only for final test scoring; unseen categories fall back to the prior.",
+    "Leaky outcome tokens (adopted/rehomed/reserved/sold/taken) excluded from text features."
+  ],
+  "runtime_seconds": 519.2
+}
